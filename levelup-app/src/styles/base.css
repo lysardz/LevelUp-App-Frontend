@@ -43,3 +43,14 @@
     outline-offset: 3px;
   }
 }
+/** 
+.home-logo{
+    position:relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-nav > img{
+  
+  width: 300px;
+}

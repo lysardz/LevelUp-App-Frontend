@@ -22,9 +22,17 @@
   /* Starfield background from public/assets/backgrounds. */
   .bg-space {
     background-color: var(--color-black-hole);
-    background-image: url("/assets/backgrounds/space-background.webp");
-    background-size: cover;
-    background-position: center top;
+    background-image: url("/assets/logos/softserve-logo.webp"),/*logo (is not showing up)*/
+                      url("/assets/illustrations/cover.webp"),/*putting the people cover art*/
+                      url("/assets/backgrounds/space-background.webp")/*stars*/
+                      
+    ;
+    background-blend-mode: lighten,lighten,normal;
+    background-repeat: no-repeat;
+    /*2 seperate sizes
+    stars cover full bg, people are at the bottom right*/
+    background-size: 300px,50%,cover;
+    background-position: top 20px center, bottom right,top center;
   }
 
   /* Pixel-style label used for nav links, buttons and table headings. */
@@ -32,5 +40,12 @@
     font-family: var(--font-micro);
     text-transform: uppercase;
     letter-spacing: 0.08em;
+  }
+}
+ 
+@media(width <= 390px){
+  .bg-space{
+    background-size: 30%,100% 50%, cover;
+    background-position:top 20px, bottom center,top center ;
   }
 }
