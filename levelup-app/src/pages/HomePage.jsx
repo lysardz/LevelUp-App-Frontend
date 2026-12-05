@@ -17,7 +17,7 @@ function HomePage() {
         View graduates
       </Link>
 
-      {/* TODO: Recreate the landing page design. */}
+      
     </main>
     </>
     
