@@ -18,16 +18,42 @@ function HomePage() {
     <main className="home-layout bg-space">
       
       <img className="logo" src="/assets/logos/softserve-logo.webp" alt="logo"/>
-      
+      {/*
+          Next plan:
+          I want to try to put the content in an overlapping grid cell
+          The cover illustration needs to be above the stripes. But the stripes is a css gradient with it's own settings
+          I am going to try to put the stripes on a div, and put it at the bottom of the flex container for the level up image and button
+          Then I want that container and the cover illustration in the same grid cell, and use justify and align self to position everything
+          And see if I can get some overlapping effect
+
+          I was looking up flexbox and grid cell overlapping, and came across this article:
+          https://medium.com/@JonWongCodes/overlapping-and-positioning-using-css-grid-5de7b1f09335
+
+          So I will try to use the same logic here. 
+          Keep in mind that mobile has the two elements stacked on top of each other, 
+          but first I just want to try to make it overlap
+
+          Right now I have the elements overlapping! Even if everything is off...
+          
+      */}
       <section className="content-container">
+       
+        {/* First grid cell 
+            Note: I hard-coded the width of the image for now, I set it to 50% 
+            because it covers the first grid cell half
+        */}
         <div className="level-up-container">
-        <img style={{width:"512px"}} src="/assets/logos/time-to-level-up.webp"/>{/*figure out this image */}
-        <Link
-          to={paths.graduates}
-          className="">
-          View graduates
-        </Link>
+          <img style={{width:"50%"}} src="/assets/logos/time-to-level-up.webp"/>
+          <Link
+            to={paths.graduates}
+            className="">
+            View graduates
+          </Link>
+          <div className="retro-stripes" style={{height:"100px", width:"100%",}}></div>
         </div>
+
+        {/* Second grid cell - the cover illustration image  */}
+        <img className="cover-img" src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
       </section>
       
       
