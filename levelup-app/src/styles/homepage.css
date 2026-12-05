@@ -1,4 +1,44 @@
 
+/*
+Desktop size on mockup: 1512 x 982
+Mobile size on mockup: 390 x 844
+*/
+
+/*I just want to stretch the main home element to the height and width of the view
+It will contain the starry background class, so everything inside is on top of that*/
 .home-layout{
+   
     height: 100vh;
+    width: 100vw;
+}
+/*logo img on main landing page*/
+.home-layout .logo{
+    /*I considered flex, but I don't have a header height to compare to
+    For now I'll use 15% of the width of the screen, might adjust later when other elements are there
+    I am using rem because I want to base the sizing on the root font-size
+    Without having any actual sizes, 4rem seems to fit the mockup
+    */  
+    margin-block:4rem;
+    margin-inline: auto;
+    width: 15vw;
+    aspect-ratio: 937/300;
+}
+@media(width <= 390px){
+    .home-layout .logo{
+        /*For mobile, looks about 25% for the logo width
+        Shifting to 3rem seems better for the mobile spacing*/
+        width: 25vw;
+        margin-block:3rem;
+    }
+}
+
+
+/*Focus on this later*/
+.home-layout .level-up-container{
+    
+    
+    display:flex;
+    flex-direction: column;
+    align-items: start;
+   
 }
