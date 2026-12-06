@@ -6,3 +6,4 @@
 @import "./styles/components.css";
 /* I figured out I can import these things here! I didn't know that before, cool.*/
 @import "./styles/homepage.css";
+@import "./styles/creategraduate.css"

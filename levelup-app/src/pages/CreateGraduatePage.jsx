@@ -6,10 +6,18 @@ import { getCurrentYear } from "../utils/date.js";
  */
 function CreateGraduatePage() {
   return (
-    <section className="px-6 py-16 md:px-16">
-      <p className="text-lg">Level Up {getCurrentYear()}</p>
-      <h1 className="text-4xl md:text-7xl">Create Graduate</h1>
-
+    
+    <section className="create-graduate-section">
+      
+        <p className="text-lg">Level Up {getCurrentYear()}</p>
+        
+        <h1 className="heading retro-stripes text-7xl md:text-4xl">Create Graduate</h1>
+          
+       
+        
+        
+      
+      
       {/* TODO: Recreate the design and send the form to the API. */}
     </section>
   );
