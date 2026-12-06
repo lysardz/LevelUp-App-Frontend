@@ -19,9 +19,10 @@ It will contain the starry background class, so everything inside is on top of t
     Without having any actual sizes, 4rem seems to fit the mockup
     */  
     margin-block:4rem;
+    /*center it*/
     margin-inline: auto;
     width: 15vw;
-    aspect-ratio: 937/300;
+    aspect-ratio: 937/300;/*the file size for aspect ratio*/
 }
 @media(width <= 390px){
     .home-layout .logo{
@@ -40,29 +41,75 @@ in the same cell, overlapping
     display: grid;
     grid-template-columns: 1fr ;
     grid-template-rows: 1fr;
+
+    /* to test grid area
+    background: blue;
+    */
 }
 /*
-cover image positioned to left and top
-positioning is not right at the moment, but it overlaps the stripes!
+I'm setting up the separate cells, but they are in the same grid space/cell
 */
-.cover-img{
+.cover-img-cell{
     /*takes up about the other half of the cell, so 50%*/
     width: 50%;
+    height: 100%;
     
     grid-row:1/2;
     grid-column: 1/2;
+    /*put the cover image all to the right*/
     justify-self: end;
-    align-self: start;
+    
+    /*to test cell sizing
+    background: green;
+    */
 }
 /*
-the flex item with the level-up content
+the grid cell with level-up content
 */
-.level-up-container{
-    
+.level-up-cell{
+    height: 100%;
     grid-row:1/2;
     grid-column: 1/2;
+    /*content should be to the right (start)*/
+    align-self: start;
+
+    display:flex;
+    flex-direction: column;
+    
+    
+    /*to test cell sizing
+    background: red;
+    */
+}
+/*
+the stripes beneath the level up content
+*/
+.level-up-cell .retro-stripes{
+    /*want to push the stripes all the way down, with some margin from
+    the bottom*/
+    margin-block:  auto 4rem;
+    
+}
+/*
+the level up flexbox with img and button
+*/
+.level-up-container{
     display:flex;
     flex-direction: column;
     align-items: start;
-   
+    /*have to put the padding here, since the stripes have
+    to stretch across*/
+    padding-left: 2rem;
+}
+.level-up-container .btn-layout{
+   display: flex;
+   align-items: center;
+   /*gap between rocket and text looks about 50% of the font size*/
+   gap:0.5em;
+   /*again using the font inside the button as reference*/
+   padding: 0.2em 0.8em;
+}
+.btn-layout > img{
+    /*a little smaller than the font size*/
+    height: 0.8em;
 }

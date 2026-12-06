@@ -42,18 +42,24 @@ function HomePage() {
             Note: I hard-coded the width of the image for now, I set it to 50% 
             because it covers the first grid cell half
         */}
-        <div className="level-up-container">
-          <img style={{width:"50%"}} src="/assets/logos/time-to-level-up.webp"/>
-          <Link
-            to={paths.graduates}
-            className="">
-            View graduates
-          </Link>
-          <div className="retro-stripes" style={{height:"100px", width:"100%",}}></div>
+        <div className="level-up-cell">
+          <div className="level-up-container">
+            <img style={{width:"50%"}} src="/assets/logos/time-to-level-up.webp"/>
+          
+            <Link
+              to={paths.graduates}
+              className="btn-layout text-pixel rounded-full bg-rocket-red text-2xl text-orbit-green">
+              View graduates
+              <img src="/assets/icons/rocket_white.webp" alt="rocket icon"/>
+            </Link>
+          </div>
+          
+          
+          <div className="retro-stripes" style={{height:"100px", width:"cover",}}></div>
         </div>
 
         {/* Second grid cell - the cover illustration image  */}
-        <img className="cover-img" src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
+        <img className="cover-img-cell" src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
       </section>
       
       
