@@ -8,10 +8,33 @@ section: px-6 py-16 md:px-16
     padding-inline: 4rem;
 }
 .create-graduate-section .heading{
-    /*put the stripes in the background to the left of the heading
+    /*put the stripes in the background to the right of the heading
     Problem: still follows the padding
     */
     background-repeat:no-repeat;
     background-position: center right -28rem;
    
+}
+.graduate-form {
+    /* grid setup for the inputs. they are around 45% of the width in total*/
+    padding-top: 2rem;
+    display: grid;
+    /*let them automatically go to next row*/
+    grid-template-columns: repeat(auto-fit, minmax(45%,1fr));
+    /*by eye from the mockup*/
+    row-gap:2rem;
+    column-gap: 5rem;
+}
+.graduate-form .input-field{
+    /*input label font setup from the mockup, by eye*/
+    text-transform: uppercase;
+    font-weight: 600;
+    color:#f1a51f;
+    font-size:0.6rem;
+
+    display: flex;
+    flex-direction: column;
+    gap:1rem;
+    
+    border-bottom: solid var(--color-stardust) 2px;
 }

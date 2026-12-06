@@ -22,11 +22,10 @@
   /* Starfield background from public/assets/backgrounds. */
   .bg-space {
     background-color: var(--color-black-hole);
-    background-image: url("/assets/backgrounds/space-background.webp")/*leave the stars alone*/
-                      
+    background-image: url("/assets/backgrounds/space-background.webp")
     ;
     
-    /*settings back to what they were*/
+   
     background-size: cover;
    
   }
