@@ -9,9 +9,9 @@ function CreateGraduatePage() {
   const inputs = [
     {id:"first-name",label:"Name", inputType:"text",name:"firstName"},
     {id:"last-name",label:"Surname", inputType:"text",name:"lastName"},
-    {id:"phone",label:"Phone Number", inputType:"tel",name:"phone"},
-    {id:"email",label:"Email Address", inputType:"email",name:"email"},
-    {id:"birth-date",label:"Date of Birth", inputType:"date",name:"birthDate"}
+    {id:"phone",label:"Phone Number", inputType:"tel",name:"phoneNumber"},
+    {id:"email",label:"Email Address", inputType:"email",name:"emailAddress"},
+    {id:"birth-date",label:"Date of Birth", inputType:"date",name:"dateOfBirth"}
   ]
 
   const inputElements = inputs.map((input)=>{
