@@ -27,7 +27,7 @@ function CreateGraduatePage() {
       
         <p className="text-lg">Level Up {getCurrentYear()}</p>
         
-        <h1 className="heading retro-stripes text-7xl md:text-4xl">Create Graduate</h1>
+        <h1 className="heading retro-stripes text-7xl md:text-4xl ">Create Graduate</h1>
 
         <form className="graduate-form">
           {/* array of input elements */}

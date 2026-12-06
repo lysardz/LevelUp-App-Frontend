@@ -123,7 +123,7 @@ for example `<img src="/assets/icons/rocket_white.webp" />` or `url("/assets/...
 # Process
 
 - I first spent some time going through the project, and figuring out where things are. This took some time.
-- So, I decided to focus on the Main Landing Page, because it is the first page, and has the least elements to worry about. 
+- So, I decided to focus on the Main Landing Page, because it is the first page, and has the least elements to worry about. I also managed to work a little on the create graduate page.
 - I don’t know tailwind yet, so it threw me off a bit, and I decided to strip it out mostly. At least the layout parts. I still kept some of the styling classes. Then I mostly focused on the layout for this page in my own home page css file.
 - I wanted to make the page responsive, alongside trying to get the details like in the mockup as much as I could. This proved to take a lot of time, as I did a lot of trial and error.
 
@@ -177,6 +177,14 @@ Mobile size on mockup: 390 x 844
 - I ended up spending some time tweaking padding/margin/etc a lot to get as close to the mockup as I could, but there are some small discrepancies still. If I had more time, I would fix these too. But, I really think it is “good enough” at this point. 
 - While I was using grid, and a one grid cell solution. It was because I was really obsessed with that overlap of the sections to the right and left. It might honestly be a more logical choice to just separate them with rows/columns or flex children in the normal way.
 - If I had more time I would investigate that, and see if there still is a simpler way to get an overlap effect. 
+
+## Create graduate page alterations
+
+- I spent a little time setting up the input fields and css for the create graduate page, before I ran out of time
+- I made the retro stripes part of the headings background, and shifted it's position so it is next to the heading. But, it is currently still affected by padding
+- The input fields are responsive and stack on a smaller screen. But I still need to fix the heading being too big on small screens. I think it might be the current tailwind settings?
+- Other than that I also set the colours and sizing by eye from the mockup.
+- With more time I would fix the small issues, and also actually implement the input submissions
 
 There is also the obvious fact that I was not able to get to the majority of the tasks in this project at all. So, if I had more time, I would actually finish all the pages and functionality. 
 I got stuck in a css rabbit hole for the main landing page layout. 
