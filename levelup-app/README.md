@@ -120,39 +120,64 @@ for example `<img src="/assets/icons/rocket_white.webp" />` or `url("/assets/...
 | `logos/`        | `level-up-logo.webp`, `level-up-logo_mini.webp`, `softserve-logo.webp`, `time-to-level-up.webp` (landing page headline) |
 
 
+# Process
 
-///Process
-Fri- 4 Dec
--Wanted to put the logo as an image on main page, that is inside a flexbox, but the background is then not behind the image. I tried making the img position relative, but it is still in a block above the main page.
--going to switch to putting the logo image in the css background image, alongside the illustrations
+- I first spent some time going through the project, and figuring out where things are. This took some time.
+- So, I decided to focus on the Main Landing Page, because it is the first page, and has the least elements to worry about. 
+- I don’t know tailwind yet, so it threw me off a bit, and I decided to strip it out mostly. At least the layout parts. I still kept some of the styling classes. Then I mostly focused on the layout for this page in my own home page css file.
+- I wanted to make the page responsive, alongside trying to get the details like in the mockup as much as I could. This proved to take a lot of time, as I did a lot of trial and error.
 
-Sat- 5 Dec 
+## My Main Landing Page alterations
 
--I just realised that the retro stripes need to be BEHIND the cover illustration on the main page. Which means I should not be putting the  illustration in the background image in css oops. IN FACT, it was a dumb idea to put it all in there in the first place. Why did I do that. If you ever wanted to dynamically change the logo in react or something, you'd need to mess with the styles instead of elements. 
-So I am going to have to scrap what I was doing yesterday, and redo this.
--I will go now and remove this from the background image, and also replace tailwind with plain css for the whole layout. I don't want to be messing with tailwind too much at the start, while I get my bearings. 
+#### The first Idea:
 
--I set up the browser view in VS so I can set up device emulation, with the height/width of the provided desktop mockup in the design folders. What I was really fixated on from the start was getting the sizing and positioning correct, especially for responsive design, but I don't have a figma file to check the precise sizes of everything. 
--The logo png file's width and height are way too big, so I'll need to do it by eye, based on its sizing on the mockup. For mobile, it does look like the size is about 25-30% of the screen width. For desktop, it looks about 15%.
--I also did the margin block by eye. Originally, I tried flex, but I realised it would be harder to guess a width for the container, especially on mobile.
+- The first attempt at getting the content on the page, had me deciding to just try to put the illustration and logo in the css background image (startfield background). 
+- This was a bad idea for reasons that follow, but at the time, I just wanted to experiment with the option of positioning the illustration and the logo inside the background image. 
+- The logic was, if I use top/bottom/etc positioning in the background, I don’t have to worry about the level up content on the page. I can just position it wherever I want on the page, and I don’t have to worry about visual overlap, because the illustration is a part of the background. And, with top/bottom/etc., it should be anchored, and so I can adjust that anchoring for mobile too. 
+- I didn’t want to remove the tailwind yet, so I experimented with the idea directly in the startfield background.
+- I scrapped this idea once I had some time to think, because, 1) it is very messy. Especially if you want to change things later. And also, at the time I even added the logo(again, what if you want to change the logo later? Messy).
+- 2)The retro stripes appear behind the cover illustration. But those stripes are a separate class, not an image. It would be messy to try to copy and paste the effect and layer it.
 
-Sun- 6 Dec
+And so, my first idea needed to be scrapped, and I removed the things I set up, and came up with a different idea.
 
--I started today by really trying to think on how I wanted to handle the content on the landing page
-We have the Level up section with the button on the left, the cover illustration to the right, which also overlaps with the content to the right. Then there is the retro-stripes, which needs to stretch the width of the window, behind the cover illustration.
--On mobile, the layout needs to be stacked, with the stripe in relatively the same place behind everything.
+#### The second idea:
+- I was really thinking hard about the design doc, alongside making it responsive. In the design, the stripes stretch across the screen, and is behind everything. And, looking closely, the cover image overlaps a bit with the level up content at the left.
+Then, on mobile, the cover image is at the bottom and the level up content is above it. The stripe is still in the general same place.
+- I will just mention I went through a series of trial and error before I decided on the final method.
+- I was looking at overlapping children for flexbox/grid and doing some research. And I found an article where someone was also experimenting with overlapping elements with grid, although for a different setup. I decided to go with this method to get the look of the mockups.
+- This would allow me to put everything in a single grid cell, overlap content, and position them where I want inside the cell. 
+Here is the article:https://medium.com/@JonWongCodes/overlapping-and-positioning-using-css-grid-5de7b1f09335 
 
--I was doing research on flex or grid children overlapping each other. I decided to focus on grid, because I wanted to utilise the ajust-self/align-self properties of grid cells, to position things. And I found an article where a person was also overlapping a bunch of stuff using grid. They set up a single grid cell, and used adjust-self/align-self in combination with a transform: translate() property, which I was experimenting with A LOT. 
-My initial idea was, I could use these positioning tactics with separate setups for desktop and mobile, then I could see if I could get a similar look of the content stacked on top of each other in the mobile mockup. 
+## The final method:
+- In my home layout, there is a main container that just stretches the width and height of view, and applies the starry background, so that everything is on top of it
+- My logo takes up a percentage of the height, and everything else takes up the rest of the height in 2 separate containers.
+- The content container is the single cell grid that I will base my layout on. 
+- Three other cell classes exist for: the stripe, cover image, and level up content+button. Each cell is set to cover the whole grid, and I base their widths on the percentage of the full grid cell.
 
--I wasted a lot of time thinking my idea wasn't working, when I just did not put the media query after my selectors. 
-But after fixing that, it works! So on mobile I have positioned things on top of each other, inside one cell.
+This way, I can have content overlapping. The stripes take up the full width, the other cell items take up certain percentages.
 
--I was testing everything with the browser view extension - and I tested the exact pixel widths of mobile and desktop mockup png sizes. And it gets pretty close to the mockup. In a browser that does appear narrower, it starts messing with the layout. 
-The left cover illustration extends too far to the top, going into the logo's area. 
-I would spend more time on this, but I feel I spent way too much time here already. If I had more time, I would fix this. I would go back and see if there is a better way to handle the heights of the grid cell, so that it is more accurate in a browser view.
-Maybe I would also test to see if flexbox would have been a better option.
-Also the retro stripes, I decided to leave it to it's initial height. It doesn't exactly match the mockup, but I didn't want to mess with it too much, since it is an element set up somewhere else. 
-And I would address all the tiny discrepancies compared to the mockup. 
+- Then I use grid cell’s align-self/justify-self to position the different cell contents as they should appear similar to the mockup. 
+(This took quite a while to mess with, because I was trying it for the first time, and I am not as familiar with grid.)
+- I specifically chose grid in the first place, instead of flex, for this ability.
+- The other reason is, If I want content to “stack”, all I need to do is align it differently for mobile, and stretch the levelup cell and cover image cell to the full width of the grid. 
+(While this worked out, part of my lost time was because I unfortunately was testing my media query while not putting my media query BELOW all of my css code, so then it ended up not registering, leaving me trying to debug my solution for a long time. Unnecessarily.)
+- It did end up working! 
 
+## Testing:
+- I was constantly testing the layout with the browser view and emulation with pixel sizes in VS code. 
+- I used the mockup png files for reference for the sizes:
 
+Desktop size on mockup: 1512 x 982
+
+Mobile size on mockup: 390 x 844
+
+## Current problems, and what I would focus on with more time:
+- While it started to resemble the mockup a lot in my testing, when I open my chrome browser, one problem is that the browser has a toolbar, so it has a different ratio to the mockups.
+- My cover image to the right, goes into the area of the logo, overflowing to the top in the browser. When I undock my browser, the resolution is not so stretched, and it starts looking more like the mockup again. The responsiveness is there, but it does need further tweaking to compensate for the browser.
+- I ended up spending some time tweaking padding/margin/etc a lot to get as close to the mockup as I could, but there are some small discrepancies still. If I had more time, I would fix these too. But, I really think it is “good enough” at this point. 
+- While I was using grid, and a one grid cell solution. It was because I was really obsessed with that overlap of the sections to the right and left. It might honestly be a more logical choice to just separate them with rows/columns or flex children in the normal way.
+- If I had more time I would investigate that, and see if there still is a simpler way to get an overlap effect. 
+
+There is also the obvious fact that I was not able to get to the majority of the tasks in this project at all. So, if I had more time, I would actually finish all the pages and functionality. 
+I got stuck in a css rabbit hole for the main landing page layout. 
+The requirements said to replicate the design files as closely as you can, and I took that very seriously… 
