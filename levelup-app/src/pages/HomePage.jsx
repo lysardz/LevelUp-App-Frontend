@@ -16,8 +16,10 @@ function HomePage() {
     link: text-pixel w-fit rounded-full bg-rocket-red px-8 py-3 text-2xl text-orbit-green
      */}
     <main className="home-layout bg-space">
+      <div className="logo">
+        <img  src="/assets/logos/softserve-logo.webp" alt="logo"/>
+      </div>
       
-      <img className="logo" src="/assets/logos/softserve-logo.webp" alt="logo"/>
       {/*
           Next plan:
           I want to try to put the content in an overlapping grid cell
@@ -38,13 +40,10 @@ function HomePage() {
       */}
       <section className="content-container">
        
-        {/* First grid cell 
-            Note: I hard-coded the width of the image for now, I set it to 50% 
-            because it covers the first grid cell half
-        */}
+        {/* First grid cell for the level up content*/}
         <div className="level-up-cell">
           <div className="level-up-container">
-            <img style={{width:"50%"}} src="/assets/logos/time-to-level-up.webp"/>
+            <img  src="/assets/logos/time-to-level-up.webp"/>
           
             <Link
               to={paths.graduates}
@@ -55,11 +54,15 @@ function HomePage() {
           </div>
           
           
-          <div className="retro-stripes" style={{height:"100px", width:"cover",}}></div>
+          
         </div>
-
-        {/* Second grid cell - the cover illustration image  */}
-        <img className="cover-img-cell" src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
+        {/*Second grid cell Decided to make a cell for the stripes */}
+        <div className="stripe-cell retro-stripes" style={{height:"100px", width:"cover",}}></div>
+        {/* Third grid cell - the cover illustration image  */}
+        <div className="cover-img-cell">
+          <img  src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
+        </div>
+        
       </section>
       
       

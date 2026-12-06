@@ -10,27 +10,72 @@ It will contain the starry background class, so everything inside is on top of t
    
     height: 100vh;
     width: 100vw;
+    
 }
-/*logo img on main landing page*/
+/*
+    I had to change the logo layout setup, because, I realized my grid setup needs
+    to stretch a fraction of the height that the main home-layout occupies. So I'll let the logo
+    flex container take up 15% and the grid 85% of the view height instead
+*/ 
 .home-layout .logo{
-    /*I considered flex, but I don't have a header height to compare to
-    For now I'll use 15% of the width of the screen, might adjust later when other elements are there
-    I am using rem because I want to base the sizing on the root font-size
-    Without having any actual sizes, 4rem seems to fit the mockup
-    */  
-    margin-block:4rem;
-    /*center it*/
-    margin-inline: auto;
-    width: 15vw;
+    height: 15%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*for testing, delete later
+    background: blue;
+    */
+}
+
+.logo > img{
+    
+    width: 15vw; /*logo looks about 15% of view width*/
     aspect-ratio: 937/300;/*the file size for aspect ratio*/
 }
 @media(width <= 390px){
-    .home-layout .logo{
+    .logo > img{
         /*For mobile, looks about 25% for the logo width
         Shifting to 3rem seems better for the mobile spacing*/
         width: 25vw;
         margin-block:3rem;
     }
+     /*
+     Experimented with content positioning in 1 grid cell
+     PROBLEMS:
+        I wanted to see if I could keep everything in 1 grid cell
+        without having to change the grid cell layout itself, while manipulating the content inside separately, 
+        so that it appears stacked like in the desktop and mobile mockup.
+
+        -On desktop cells take up percentage% of the screen each, I want the content to overlap a bit.
+        -For mobile, I got both cells at the center, overlapping at the moment. The plan was to position the items
+        to appear above and below each other. 
+        -But, the cell widths are still each half of the size of the grid itself, and therefore the content is stuck inside them
+        at the moment
+        
+        I feel like there must be a way to manipulate the content, so that I can have my 1 grid cell, and
+        let the content spill out of the cell to appear like in the mockup.
+        I will try a bit more, but I might have to abandon this plan
+
+        
+    */
+    .cover-img-cell{
+       /*
+        After some experimenting, I managed to force the image cell back to the center
+        with the translate() I read about in that article for mobile 
+        */
+        transform: translate(-50%);
+        
+    }
+    
+    .level-up-cell{
+        
+        /*forcing the cell to position at the center*/
+        justify-self: center;
+        align-self: center;
+        padding-left: 0;
+    }
+
 }
 /*
 The grid containing levelup! and button div, and the cover illustration,
@@ -38,10 +83,12 @@ in the same cell, overlapping
 */
 .content-container{
     
+    height: 85%;
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr ;
-    grid-template-rows: 1fr;
-
+    grid-template-rows: 100%;
+    
     /* to test grid area
     background: blue;
     */
@@ -50,45 +97,61 @@ in the same cell, overlapping
 I'm setting up the separate cells, but they are in the same grid space/cell
 */
 .cover-img-cell{
-    /*takes up about the other half of the cell, so 50%*/
+    /*want overlap, so should take a larger percentage% width
+    the cell takes up 100% height of the grid on desktop*/
+    width: 60%;
+    height: 100%;
+    
+    grid-row:1/2;
+    grid-column: 1/2;
+    /*put the img cell to the right*/
+    justify-self: end;
+    
+    /*for testing cell area
+    background: green;
+    */
+}
+/*force the img to the right and to stay in the cell*/
+.cover-img-cell > img{
+    margin-left: auto;
+   height: 100%;
+}
+
+/*
+the grid cell with level-up content
+*/
+.level-up-cell{
+    /*should take 50% of width, so the 
+    takes up 100% of the height of the grid*/
     width: 50%;
     height: 100%;
     
     grid-row:1/2;
     grid-column: 1/2;
-    /*put the cover image all to the right*/
-    justify-self: end;
-    
-    /*to test cell sizing
-    background: green;
-    */
-}
-/*
-the grid cell with level-up content
-*/
-.level-up-cell{
-    height: 100%;
-    grid-row:1/2;
-    grid-column: 1/2;
     /*content should be to the right (start)*/
-    align-self: start;
-
+    
+    justify-self: start;
     display:flex;
     flex-direction: column;
     
     
-    /*to test cell sizing
+    /*for testing cell area
     background: red;
     */
 }
 /*
-the stripes beneath the level up content
+specific grid cell for stripes beneath the level up content
 */
-.level-up-cell .retro-stripes{
+.stripe-cell{
     /*want to push the stripes all the way down, with some margin from
     the bottom*/
-    margin-block:  auto 4rem;
+    grid-row:1/2;
+    grid-column: 1/2;
+
+    /*align stripes to bottom, no spacing at the moment*/
+    align-self: end;
     
+   
 }
 /*
 the level up flexbox with img and button
@@ -97,6 +160,7 @@ the level up flexbox with img and button
     display:flex;
     flex-direction: column;
     align-items: start;
+    
     /*have to put the padding here, since the stripes have
     to stretch across*/
     padding-left: 2rem;
