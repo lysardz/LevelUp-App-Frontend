@@ -47,7 +47,7 @@ function HomePage() {
           
             <Link
               to={paths.graduates}
-              className="btn-layout text-pixel rounded-full bg-rocket-red text-2xl text-orbit-green">
+              className="btn-layout text-pixel rounded-full bg-rocket-red text-orbit-green">
               View graduates
               <img src="/assets/icons/rocket_white.webp" alt="rocket icon"/>
             </Link>
@@ -57,7 +57,7 @@ function HomePage() {
           
         </div>
         {/*Second grid cell Decided to make a cell for the stripes */}
-        <div className="stripe-cell retro-stripes" style={{height:"100px", width:"cover",}}></div>
+        <div className="stripe-cell retro-stripes" ></div>
         {/* Third grid cell - the cover illustration image  */}
         <div className="cover-img-cell">
           <img  src="/assets/illustrations/cover.webp" alt="Man and Woman with scifi goggles"/>
