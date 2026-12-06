@@ -144,6 +144,15 @@ We have the Level up section with the button on the left, the cover illustration
 
 -I was doing research on flex or grid children overlapping each other. I decided to focus on grid, because I wanted to utilise the ajust-self/align-self properties of grid cells, to position things. And I found an article where a person was also overlapping a bunch of stuff using grid. They set up a single grid cell, and used adjust-self/align-self in combination with a transform: translate() property, which I was experimenting with A LOT. 
 My initial idea was, I could use these positioning tactics with separate setups for desktop and mobile, then I could see if I could get a similar look of the content stacked on top of each other in the mobile mockup. 
-I know that this is a very small part of the project, and there is a lot to get to, but I am determined to follow the mockup design exactly!
+
+-I wasted a lot of time thinking my idea wasn't working, when I just did not put the media query after my selectors. 
+But after fixing that, it works! So on mobile I have positioned things on top of each other, inside one cell.
+
+-I was testing everything with the browser view extension - and I tested the exact pixel widths of mobile and desktop mockup png sizes. And it gets pretty close to the mockup. In a browser that does appear narrower, it starts messing with the layout. 
+The left cover illustration extends too far to the top, going into the logo's area. 
+I would spend more time on this, but I feel I spent way too much time here already. If I had more time, I would fix this. I would go back and see if there is a better way to handle the heights of the grid cell, so that it is more accurate in a browser view.
+Maybe I would also test to see if flexbox would have been a better option.
+Also the retro stripes, I decided to leave it to it's initial height. It doesn't exactly match the mockup, but I didn't want to mess with it too much, since it is an element set up somewhere else. 
+And I would address all the tiny discrepancies compared to the mockup. 
 
 
