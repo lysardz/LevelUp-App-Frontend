@@ -118,3 +118,32 @@ for example `<img src="/assets/icons/rocket_white.webp" />` or `url("/assets/...
 | `icons/`        | `rocket_black.webp`, `rocket_white.webp`: the rocket used on buttons and table headings |
 | `illustrations/`| `cover.webp` (landing page), `dude.webp`, `max.webp`, `robot.webp`, `space-lady.webp`, `ufo.webp` |
 | `logos/`        | `level-up-logo.webp`, `level-up-logo_mini.webp`, `softserve-logo.webp`, `time-to-level-up.webp` (landing page headline) |
+
+
+
+///Process
+Fri- 4 Dec
+-Wanted to put the logo as an image on main page, that is inside a flexbox, but the background is then not behind the image. I tried making the img position relative, but it is still in a block above the main page.
+-going to switch to putting the logo image in the css background image, alongside the illustrations
+
+Sat- 5 Dec 
+
+-I just realised that the retro stripes need to be BEHIND the cover illustration on the main page. Which means I should not be putting the  illustration in the background image in css oops. IN FACT, it was a dumb idea to put it all in there in the first place. Why did I do that. If you ever wanted to dynamically change the logo in react or something, you'd need to mess with the styles instead of elements. 
+So I am going to have to scrap what I was doing yesterday, and redo this.
+-I will go now and remove this from the background image, and also replace tailwind with plain css for the whole layout. I don't want to be messing with tailwind too much at the start, while I get my bearings. 
+
+-I set up the browser view in VS so I can set up device emulation, with the height/width of the provided desktop mockup in the design folders. What I was really fixated on from the start was getting the sizing and positioning correct, especially for responsive design, but I don't have a figma file to check the precise sizes of everything. 
+-The logo png file's width and height are way too big, so I'll need to do it by eye, based on its sizing on the mockup. For mobile, it does look like the size is about 25-30% of the screen width. For desktop, it looks about 15%.
+-I also did the margin block by eye. Originally, I tried flex, but I realised it would be harder to guess a width for the container, especially on mobile.
+
+Sun- 6 Dec
+
+-I started today by really trying to think on how I wanted to handle the content on the landing page
+We have the Level up section with the button on the left, the cover illustration to the right, which also overlaps with the content to the right. Then there is the retro-stripes, which needs to stretch the width of the window, behind the cover illustration.
+-On mobile, the layout needs to be stacked, with the stripe in relatively the same place behind everything.
+
+-I was doing research on flex or grid children overlapping each other. I decided to focus on grid, because I wanted to utilise the ajust-self/align-self properties of grid cells, to position things. And I found an article where a person was also overlapping a bunch of stuff using grid. They set up a single grid cell, and used adjust-self/align-self in combination with a transform: translate() property, which I was experimenting with A LOT. 
+My initial idea was, I could use these positioning tactics with separate setups for desktop and mobile, then I could see if I could get a similar look of the content stacked on top of each other in the mobile mockup. 
+I know that this is a very small part of the project, and there is a lot to get to, but I am determined to follow the mockup design exactly!
+
+

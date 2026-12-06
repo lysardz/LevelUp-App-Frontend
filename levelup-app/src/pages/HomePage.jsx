@@ -21,7 +21,7 @@ function HomePage() {
       </div>
       
       {/*
-          Next plan:
+          Current plan:
           I want to try to put the content in an overlapping grid cell
           The cover illustration needs to be above the stripes. But the stripes is a css gradient with it's own settings
           I am going to try to put the stripes on a div, and put it at the bottom of the flex container for the level up image and button

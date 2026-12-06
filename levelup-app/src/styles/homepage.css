@@ -33,50 +33,7 @@ It will contain the starry background class, so everything inside is on top of t
     width: 15vw; /*logo looks about 15% of view width*/
     aspect-ratio: 937/300;/*the file size for aspect ratio*/
 }
-@media(width <= 390px){
-    .logo > img{
-        /*For mobile, looks about 25% for the logo width
-        Shifting to 3rem seems better for the mobile spacing*/
-        width: 25vw;
-        margin-block:3rem;
-    }
-     /*
-     Experimented with content positioning in 1 grid cell
-     PROBLEMS:
-        I wanted to see if I could keep everything in 1 grid cell
-        without having to change the grid cell layout itself, while manipulating the content inside separately, 
-        so that it appears stacked like in the desktop and mobile mockup.
 
-        -On desktop cells take up percentage% of the screen each, I want the content to overlap a bit.
-        -For mobile, I got both cells at the center, overlapping at the moment. The plan was to position the items
-        to appear above and below each other. 
-        -But, the cell widths are still each half of the size of the grid itself, and therefore the content is stuck inside them
-        at the moment
-        
-        I feel like there must be a way to manipulate the content, so that I can have my 1 grid cell, and
-        let the content spill out of the cell to appear like in the mockup.
-        I will try a bit more, but I might have to abandon this plan
-
-        
-    */
-    .cover-img-cell{
-       /*
-        After some experimenting, I managed to force the image cell back to the center
-        with the translate() I read about in that article for mobile 
-        */
-        transform: translate(-50%);
-        
-    }
-    
-    .level-up-cell{
-        
-        /*forcing the cell to position at the center*/
-        justify-self: center;
-        align-self: center;
-        padding-left: 0;
-    }
-
-}
 /*
 The grid containing levelup! and button div, and the cover illustration,
 in the same cell, overlapping
@@ -89,56 +46,76 @@ in the same cell, overlapping
     grid-template-columns: 1fr ;
     grid-template-rows: 100%;
     
-    /* to test grid area
-    background: blue;
-    */
 }
 /*
 I'm setting up the separate cells, but they are in the same grid space/cell
 */
 .cover-img-cell{
     /*want overlap, so should take a larger percentage% width
-    the cell takes up 100% height of the grid on desktop*/
+    I don't set height anymore, cause it causes scrolling*/
     width: 60%;
-    height: 100%;
+    
     
     grid-row:1/2;
     grid-column: 1/2;
     /*put the img cell to the right*/
     justify-self: end;
+    align-self: end;
+   
     
-    /*for testing cell area
-    background: green;
-    */
 }
 /*force the img to the right and to stay in the cell*/
 .cover-img-cell > img{
     margin-left: auto;
-   height: 100%;
+    
+    
 }
 
 /*
 the grid cell with level-up content
 */
 .level-up-cell{
-    /*should take 50% of width, so the 
-    takes up 100% of the height of the grid*/
+    /*should take 50% of width of the grid*/
     width: 50%;
-    height: 100%;
+    
     
     grid-row:1/2;
     grid-column: 1/2;
-    /*content should be to the right (start)*/
+    /*content should be to the left (start)*/
     
     justify-self: start;
+    align-self: start ;
+    
+    
+    
+}
+
+/*
+the level up flexbox with img and button
+*/
+.level-up-container{
+    
     display:flex;
     flex-direction: column;
+    align-items: start;
     
-    
-    /*for testing cell area
-    background: red;
-    */
+    /*about this amount from the left*/
+    padding-left: 2rem;
+   
 }
+.level-up-container .btn-layout{
+   display: flex;
+   align-items: center;
+   /*gap between rocket and text looks about 50% of the font size*/
+   gap:0.5em;
+   /*again using the font inside the button as reference*/
+   padding: 0.2em 0.8em;
+}
+.btn-layout > img{
+    /*a little smaller than the font size*/
+    height: 0.8em;
+}
+
 /*
 specific grid cell for stripes beneath the level up content
 */
@@ -154,26 +131,67 @@ specific grid cell for stripes beneath the level up content
    
 }
 /*
-the level up flexbox with img and button
+Previous issues were fixed because I remembered to put the media query below everything else!
 */
-.level-up-container{
-    display:flex;
-    flex-direction: column;
-    align-items: start;
+@media(width <= 390px){
+    .logo > img{
+        /*For mobile, looks about 25% for the logo width
+        Shifting to 3rem seems better for the mobile spacing*/
+        width: 25vw;
+        margin-block:3rem;
+    }
+     
+    .cover-img-cell{
+        /*
+            So I am stretching it a bit beyond the parent, cause on the mockup, on mobile the image goes
+            beyond the bounds a bit
+            Then I use translate to shift it a bit too
+           
+            align end puts everything at the bottom of the screen
+        */
+        width: 115%;
+        
+        align-self: end;
+        /*
+            Problem: now the mobile height area is bigger and has scrolling,
+            Being caused by this translate.  
+             Need to check that next time
+        */
+        transform: translateX(10%);
+       
+    }
+    .cover-img-cell > img{
+        /*don't need the margin anymore on mobile*/
+        margin:0;
+        height: auto;
+        
+    }
     
-    /*have to put the padding here, since the stripes have
-    to stretch across*/
-    padding-left: 2rem;
+    .level-up-cell{
+        
+        /*now on mobile the content takes up the whole width*/
+        width: 100%;
+        /*forcing the cell to position at the center*/
+        justify-self: start;
+        align-self: start;
+        
+    }
+    .level-up-container{
+      
+        padding-inline: 1rem;
+    }
+
 }
-.level-up-container .btn-layout{
-   display: flex;
-   align-items: center;
-   /*gap between rocket and text looks about 50% of the font size*/
-   gap:0.5em;
-   /*again using the font inside the button as reference*/
-   padding: 0.2em 0.8em;
-}
-.btn-layout > img{
-    /*a little smaller than the font size*/
-    height: 0.8em;
-}
+/*
+    Problems to note:
+    Because I am not setting a height for the cells anymore, because I don't want 
+    scrolling problems, now in a browser the image goes beyond the height of the 
+    browser view. Although it does look good when the size is the size of the
+    mockup. 
+    But the underlying idea of the one cell grid layout is working now and it "stacks"
+    on mobile.
+    Although, the mobile view is starting to be better. But need to fix that scrolling issue.
+
+    Also next I need to properly position the retro stripes, and check the button 
+    sizing/styling cause there are some issues
+*/
